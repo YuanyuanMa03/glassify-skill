@@ -264,7 +264,7 @@ figure {
   padding: 8px;
 }
 iframe {
-  background: #cec3fb;
+  background: #cec3fb url("art/dawn.webp") center / cover;
   aspect-ratio: 1.2;
   width: 100%;
   display: block;

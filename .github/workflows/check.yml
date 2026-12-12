@@ -18,5 +18,5 @@ jobs:
       - run: npm run build
       - name: Check that the committed browser bundle is reproducible
         run: git diff --exit-code -- skills/glassify/assets/browser
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --only-shell chromium
       - run: npm run test:browser

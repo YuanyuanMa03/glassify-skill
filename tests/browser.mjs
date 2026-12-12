@@ -23,9 +23,20 @@ try {
     locale: "en-US",
   });
   inspect(page);
-  await page.goto(site);
+  const demoRequests = [];
+  page.on("request", (request) => {
+    if (
+      request.isNavigationRequest() &&
+      request.url().includes("/examples/index.html")
+    )
+      demoRequests.push(request.url());
+  });
+  if (process.env.GLASSIFY_SITE) page.setDefaultTimeout(60000);
+  await page.goto(site, { waitUntil: "domcontentloaded" });
   const scene = page.frameLocator("iframe");
   await scene.locator(".caption[data-glass-ready]").waitFor();
+  assert.equal(demoRequests.length, 1);
+  assert.match(demoRequests[0], /[?]lang=en$/);
   await scene.getByRole("radio", { name: "Day" }).click();
   await scene.locator("[data-time=day][aria-checked=true]").waitFor();
   await page.keyboard.press("ArrowRight");
@@ -35,7 +46,8 @@ try {
   assert.equal(await scene.locator("#times [aria-checked=true]").count(), 1);
   await scene.getByRole("switch").click();
   await scene.locator(".caption[data-glass-ready]").waitFor();
-  await page.locator("[data-mode=html]").click();
+  await page.locator('a[href="#html"]').click();
+  await page.locator("[data-mode=html][aria-pressed=true]").waitFor();
   assert(
     (await page.locator("#snippet").textContent()).includes(
       'data-glassify="button"',
@@ -68,7 +80,8 @@ try {
   }
   await page.locator("#lang").click();
   await page.locator("html[lang=zh-CN]").waitFor();
-  assert.equal(await scene.locator("#name").textContent(), "桃色晨光");
+  await scene.getByText("桃色晨光").waitFor();
+  assert.equal(demoRequests.length, 2);
   const single = await browser.newPage({ locale: "en-US" });
   inspect(single);
   const external = [];
