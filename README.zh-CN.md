@@ -24,7 +24,7 @@ npx skills add YuanyuanMa03/glassify-skill --skill glassify
 
 > 用 Glassify 改造本项目的搜索框和分类切换。保留原来的事件、选中状态和方向键操作，让当前筛选项像玻璃透镜一样滑动。检查 390 像素宽的手机布局，再打开系统的减少动态效果设置复测。
 
-[查看 Skill 内容](skills/glassify/SKILL.md) · [下载 Skill 压缩包](https://github.com/YuanyuanMa03/glassify-skill/releases/download/v1.1.0/glassify-skill-v1.1.0.zip) · [灵感集线上实例](https://ai-creative-atlas.yym290552.workers.dev/?lang=zh)
+[查看 Skill 内容](skills/glassify/SKILL.md) · [下载 Skill 压缩包](https://github.com/YuanyuanMa03/glassify-skill/releases/download/v1.1.0/glassify-skill-v1.1.0.zip) · [灵感集线上实例](https://showcase.mayuanyuan.top/?lang=zh)
 
 ## 普通网页
 

@@ -33,7 +33,7 @@ npx skills add YuanyuanMa03/glassify-skill --skill glassify
 | Add glass to an existing HTML page | [Paste one script](#use-in-html) |
 | Use TypeScript components in React | [Pick components and copy the install commands](https://yuanyuanma03.github.io/glassify-skill/?lang=en#kit) |
 | Inspect the skill or install it manually | [SKILL.md](skills/glassify/SKILL.md) · [Skill ZIP](https://github.com/YuanyuanMa03/glassify-skill/releases/download/v1.1.0/glassify-skill-v1.1.0.zip) |
-| See a real application | [Awesome AI Showcase](https://ai-creative-atlas.yym290552.workers.dev/?lang=en) · [Source](https://github.com/YuanyuanMa03/awesome-ai-showcase) |
+| See a real application | [Awesome AI Showcase](https://showcase.mayuanyuan.top/?lang=en) · [Source](https://github.com/YuanyuanMa03/awesome-ai-showcase) |
 
 ## Use in HTML
 
