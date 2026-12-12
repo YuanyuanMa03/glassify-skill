@@ -15,10 +15,9 @@ Copy [assets/browser](assets/browser) into an unused public directory, including
 test ! -e glassify && cp -R "$SKILL/assets/browser" ./glassify
 ```
 
-Load the stylesheet before the app's styles and the deferred script once. Use URLs relative to the served page. Apply attributes to existing hosts.
+Load the deferred script once. Default styles are built in. For deployments with a strict style policy, place a link to the included `glassify.css` before the app's styles instead of relying on the injected defaults. Use URLs relative to the served page. Apply attributes to existing hosts.
 
 ```html
-<link rel="stylesheet" href="./glassify/glassify.css">
 <script defer src="./glassify/glassify.js"></script>
 <label data-glassify="surface">Search <input type="search"></label>
 <button type="button" data-glassify="button">Preview</button>
@@ -26,7 +25,7 @@ Load the stylesheet before the app's styles and the deferred script once. Use UR
 ```
 
 - `surface` is still frosted glass. Use it on a positioned wrapper around a field, or on a compact panel. Give it the app's padding and corner radius. Inputs and images cannot host the canvas.
-- `button` reacts to a press and a pull. `tinted` samples the host's solid background color. Set a readable foreground and a visible keyboard focus ring.
+- `button` reacts to a press and a pull. `tinted` samples the host's solid background color. Set a readable foreground and a visible keyboard focus ring. Set `--glassify-foreground` if a clear material needs a fixed text color on a known backdrop.
 - `lens` belongs on a segmented control with one selected descendant. Use `role="radio"` with `aria-checked` or `role="tab"` with `aria-selected`. Keep keyboard navigation and selection in the app. Set `--glassify-selection` for the pill color. Give the checked state its own CSS when the highlight is absent, including reduced motion.
 - Keep host elements stable. Write changing button text into a child span so the canvas survives. After inserting or removing hosts, call `window.Glassify?.refresh()`. Before replacing a host's entire contents remove its attribute and refresh, or replace the host as a unit. Prefer native components inside React-owned trees.
 - The bundle contains React and the renderer. Use only a few lenses at once. Mark remote image grids, sensitive fields and unrelated subtrees `data-glass-skip` to keep them out of backdrop sampling. A remote image may render normally yet be unavailable to the shader.

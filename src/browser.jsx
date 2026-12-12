@@ -6,6 +6,22 @@ import { createPortal } from "react-dom";
 import { GlassLayer } from "../skills/glassify/assets/liquid-glass/glass-layer";
 import { GlassLens } from "../skills/glassify/assets/liquid-glass/glass-lens";
 
+import defaults from "../skills/glassify/assets/browser/glassify.css";
+
+// The standalone build also works on pages with no build step or CSS import.
+// Keep an explicitly linked stylesheet authoritative for users of v1.0.
+if (
+  !document.querySelector(
+    'link[rel="stylesheet"][href$="glassify.css"], style[data-glassify-defaults]',
+  )
+) {
+  const style = document.createElement("style");
+  style.setAttribute("data-glassify-defaults", "");
+  if (document.currentScript?.nonce) style.nonce = document.currentScript.nonce;
+  style.textContent = defaults;
+  document.head.prepend(style);
+}
+
 const root = createRoot(document.createDocumentFragment());
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const keys = new WeakMap();
@@ -78,6 +94,10 @@ export function refresh() {
   const nodes = motion.matches
     ? []
     : [...document.querySelectorAll("[data-glassify]")];
+  for (const node of nodes) {
+    if (node.hasAttribute("data-glass-host"))
+      node.dispatchEvent(new Event("glass-measure"));
+  }
   root.render(
     nodes
       .filter(

@@ -1,0 +1,33 @@
+name: Report an issue · 反馈问题
+description: Share a reproducible problem with the playground, installer or components.
+title: "[Glassify] "
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which part? · 出现问题的功能
+      options:
+        - Playground or offline demo
+        - HTML adapter
+        - Agent skill installation
+        - React components
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected result and actual result · 复现步骤和实际表现
+      description: A minimal, public example helps. Remove tokens, private data and internal URLs.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment · 运行环境
+      placeholder: Glassify version, browser, OS, Node or agent version
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional screenshot or short log · 截图或简短日志
+      description: For rendering issues, mention WebGL2 availability and reduced motion.

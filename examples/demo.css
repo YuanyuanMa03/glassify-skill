@@ -1,0 +1,246 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: #130e33;
+  display: grid;
+  place-items: center;
+  font:
+    500 15px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #11142f;
+}
+#wall {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100dvh;
+  min-height: 286px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  padding: clamp(13px, 4.3vw, 42px);
+}
+#landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  z-index: -1;
+}
+button,
+a {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  gap: 7px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #222;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #fff;
+}
+svg {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.top,
+.controls,
+.caption,
+#times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#times,
+#toggle,
+#next,
+#download {
+  border-radius: 99px;
+}
+#times,
+#toggle,
+#next,
+.caption {
+  background: #ffffff88;
+  border: 1px solid #ffffffa8;
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1px 2px #fffd,
+    0 5px 18px #1d143f20;
+}
+#times {
+  padding: 4px;
+  gap: 2px;
+}
+#times button {
+  font-size: clamp(13px, 2.5vw, 16px);
+  font-weight: 600;
+  color: #232448;
+  padding: 0 clamp(12px, 2.5vw, 20px);
+  height: clamp(34px, 7vw, 50px);
+  border-radius: 60px;
+}
+#times button[aria-checked="true"] {
+  color: #101229;
+}
+#times button[aria-checked="true"]:not(:has([data-glass-highlight])) {
+  background: white;
+}
+#toggle {
+  padding: 0 12px;
+  height: 42px;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#toggle i {
+  display: block;
+  width: 34px;
+  height: 21px;
+  background: #858ba2;
+  border-radius: 21px;
+  padding: 2px;
+}
+#toggle i:after {
+  display: block;
+  content: "";
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  background: white;
+  box-shadow: 0 1px 3px #3336;
+  transition: transform 0.18s;
+}
+#toggle[aria-checked="true"] i {
+  background: #5245e6;
+}
+#toggle[aria-checked="true"] i:after {
+  transform: translateX(13px);
+}
+.caption {
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(14px, 3.3vw, 34px) clamp(17px, 4vw, 38px);
+  border-radius: clamp(24px, 5.5vw, 56px);
+  color: #13132c;
+}
+.caption small {
+  font-size: clamp(9px, 1.85vw, 13px);
+  letter-spacing: 0.17em;
+  font-weight: 690;
+}
+h1 {
+  margin: 3px 0 0;
+  font-size: clamp(18px, 4.8vw, 46px);
+  font-weight: 620;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+.controls {
+  gap: clamp(10px, 3vw, 24px);
+}
+#download,
+#next {
+  flex: none;
+  font-size: clamp(16px, 3.6vw, 28px);
+  width: clamp(42px, 10vw, 80px);
+  aspect-ratio: 1;
+}
+#download {
+  background: #29205e;
+  color: white;
+}
+#next {
+  background: #ffffff97;
+}
+.plain #times,
+.plain #next,
+.plain .caption,
+.plain #toggle {
+  background: #eeeef3;
+  border-color: #e5e5ec;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.plain #times button,
+.plain #download {
+  border-radius: 9px;
+}
+@media (max-width: 500px) {
+  #times button {
+    padding: 0 9px;
+    gap: 4px;
+  }
+  #times svg {
+    width: 15px;
+  }
+  #toggle {
+    font-size: 13px;
+    height: 39px;
+    gap: 6px;
+    padding: 0 9px;
+  }
+}
+@media (max-width: 390px) {
+  #times svg {
+    display: none;
+  }
+  .caption {
+    gap: 6px;
+  }
+  #toggle {
+    height: 39px;
+  }
+  h1 {
+    letter-spacing: -0.045em;
+  }
+}
+@media (max-width: 310px) {
+  #times button {
+    padding: 0 6px;
+  }
+  #toggle {
+    padding: 0 5px;
+  }
+  .caption {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *::after {
+    transition: none !important;
+  }
+}
+@media (min-aspect-ratio: 8/5) {
+  #wall {
+    max-width: 150dvh;
+  }
+}
+.caption[data-glass-tone="dark"] #download {
+  background: #eeeaff;
+  color: #211951;
+}

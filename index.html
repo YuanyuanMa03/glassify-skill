@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glassify — Liquid glass for HTML, React and coding agents</title>
+    <meta
+      name="description"
+      content="Try a draggable glass lens, add refraction to an existing button with a single script, or install a liquid glass UI skill for Codex and Claude Code."
+    />
+    <meta name="theme-color" content="#f9fafc" />
+    <link rel="icon" href="site/drop.svg" />
+    <link
+      rel="canonical"
+      href="https://yuanyuanma03.github.io/glassify-skill/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://yuanyuanma03.github.io/glassify-skill/?lang=zh"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://yuanyuanma03.github.io/glassify-skill/?lang=en"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Glassify · Liquid glass for the web" />
+    <meta
+      property="og:description"
+      content="Press, drag and compare real glass controls. Take the example home as a single offline HTML file."
+    />
+    <meta
+      property="og:image"
+      content="https://yuanyuanma03.github.io/glassify-skill/site/social.png"
+    />
+    <meta
+      property="og:url"
+      content="https://yuanyuanma03.github.io/glassify-skill/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="site/style.css" />
+    <script defer src="site/main.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="copy-icon" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3" />
+        <path d="M15 4V3H6a3 3 0 0 0-3 3v9h1" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v12M7 10l5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a class="brand" href="./"><img src="site/drop.svg" alt="" />Glassify</a>
+      <nav>
+        <a href="#start" data-zh="快速上手">Quick start</a
+        ><a href="#kit" data-zh="组件库">React kit</a
+        ><a
+          href="https://ai-creative-atlas.yym290552.workers.dev/"
+          data-zh="应用实例 ↗"
+          >Showcase ↗</a
+        >
+      </nav>
+      <a id="lang" href="?lang=zh" lang="zh-CN">中文</a>
+      <a class="github" href="https://github.com/YuanyuanMa03/glassify-skill"
+        ><img src="site/github.svg" alt="" />GitHub <span>↗</span></a
+      >
+    </header>
+    <main class="wrap">
+      <section id="hero">
+        <div class="pitch">
+          <a
+            class="release"
+            href="https://github.com/YuanyuanMa03/glassify-skill/releases/tag/v1.1.0"
+            ><i></i> v1.1.0 <span> / </span>
+            <span data-zh="MIT 开源">Open source · MIT</span> <b>↗</b></a
+          >
+          <h1>
+            <span data-zh="让网页拥有">Liquid glass</span><br /><em
+              data-zh="液态玻璃"
+              >for the web.</em
+            >
+          </h1>
+          <p
+            data-zh="给现有按钮、卡片和标签栏加上真实折射和弹性动效。普通网页只需一个脚本，也能按需选装 React 组件。"
+          >
+            Add refraction and spring motion to your buttons, cards and tabs.
+            Drop in one script or pick the React components you need.
+          </p>
+          <button data-copy="install" class="install" type="button">
+            <span aria-hidden="true">$</span
+            ><code>npx skills add YuanyuanMa03/glassify-skill</code
+            ><svg><use href="#copy-icon" /></svg>
+          </button>
+          <div class="actions">
+            <a
+              class="cta"
+              id="offline"
+              href="https://github.com/YuanyuanMa03/glassify-skill/releases/download/v1.1.0/Glassify.html"
+              ><svg><use href="#down" /></svg
+              ><span data-zh="下载离线演示">Download demo</span></a
+            >
+            <a class="sub" href="#html"
+              ><span data-zh="复制 HTML">Get the HTML</span> →</a
+            >
+          </div>
+        </div>
+        <figure>
+          <div class="frame">
+            <iframe
+              title="Try the liquid glass controls"
+              data-zh-title="试用液态玻璃控件"
+              src="examples/index.html"
+            ></iframe>
+          </div>
+          <figcaption>
+            <span data-zh="拖动上方滑块，或关闭「玻璃」对比效果。"
+              >Drag the lens or switch Glass off to compare.</span
+            ><a href="examples/index.html" data-zh="全屏试用 ↗">Open demo ↗</a>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="block" id="start">
+        <div class="section-head">
+          <h2 data-zh="快速上手">Quick start</h2>
+          <div class="switcher" role="group" aria-label="Integration">
+            <button data-mode="skill" aria-pressed="true" data-zh="AI 技能">
+              Agent skill
+            </button>
+            <button data-mode="html" aria-pressed="false">HTML</button>
+            <button data-mode="react" aria-pressed="false">React</button>
+          </div>
+        </div>
+        <div class="example">
+          <div class="guide">
+            <h3 id="how">Give the skill to your agent</h3>
+            <p id="explain"></p>
+            <a
+              id="more"
+              href="https://github.com/YuanyuanMa03/glassify-skill#readme"
+              >Read the guide ↗</a
+            >
+          </div>
+          <div class="editor">
+            <div>
+              <span id="filename">Terminal</span
+              ><button data-copy="snippet">
+                <svg><use href="#copy-icon" /></svg
+                ><span data-zh="复制">Copy</span>
+              </button>
+            </div>
+            <pre><code id="snippet">npx skills add YuanyuanMa03/glassify-skill</code></pre>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="kit">
+        <span class="eyebrow">REACT 19 · TAILWIND CSS 4</span>
+        <h2 data-zh="选好组件，复制命令">Build your React kit</h2>
+        <p
+          data-zh="选中需要的组件，命令会随之更新。脚本从已安装的 Skill 复制源码和许可证，遇到同名文件会先比对内容。"
+        >
+          Choose the controls you need. The installer copies their local imports
+          and license, checks for conflicting files and leaves existing code
+          intact.
+        </p>
+        <div id="options"></div>
+        <div class="editor plan">
+          <div>
+            <span id="planned"></span
+            ><button data-copy="command">
+              <svg><use href="#copy-icon" /></svg
+              ><span data-zh="复制命令">Copy commands</span>
+            </button>
+          </div>
+          <pre><code id="command"></code></pre>
+        </div>
+        <p
+          class="caption"
+          data-zh="适用于项目内安装的 Codex Skill。若已安装可跳过第一行。运行后按输出提示安装依赖并导入组件。"
+        >
+          For a project-local Codex install. Skip the first line if already
+          installed. Follow the printed import paths and package instructions.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="./"><img src="site/drop.svg" alt="" />Glassify</a>
+      <p>
+        <span data-zh="折射引擎与 React 组件来自"
+          >Engine and components by</span
+        >
+        <a href="https://github.com/bilalgursen/liquid-glass"
+          >Bilal Abdullah Gürşen</a
+        >
+        · MIT
+      </p>
+      <a
+        href="https://github.com/YuanyuanMa03/glassify-skill/issues/new/choose"
+        data-zh="反馈问题 ↗"
+        >Feedback ↗</a
+      >
+    </footer>
+    <div id="notice" role="status"></div>
+    <dialog>
+      <form method="dialog">
+        <button aria-label="Close">×</button
+        ><label for="manual" data-zh="请手动复制">Copy this text</label
+        ><textarea id="manual" readonly></textarea>
+      </form>
+    </dialog>
+  </body>
+</html>
