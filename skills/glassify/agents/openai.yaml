@@ -1,0 +1,4 @@
+interface:
+  display_name: "Glassify"
+  short_description: "Add liquid glass controls to HTML and React sites"
+  default_prompt: "Use $glassify to add refractive controls to my site and verify mobile, keyboard and reduced-motion behavior."

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Glassify · Liquid glass for HTML &amp; React</title>
+  <link
+    rel="stylesheet"
+    href="../skills/glassify/assets/browser/glassify.css"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      color: #172242;
+      font:
+        500 16px/1.4 system-ui,
+        sans-serif;
+      background: #e8efff;
+      isolation: isolate;
+    }
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    main {
+      text-align: center;
+      padding: 26px 14px;
+      max-width: 100vw;
+    }
+    h1 {
+      font-size: clamp(65px, 13vw, 142px);
+      font-weight: 750;
+      letter-spacing: -0.048em;
+      line-height: 1.08;
+      margin: 0 0 15px;
+      padding-right: 0.08em;
+    }
+    p {
+      margin: 0 0 34px;
+      font-size: clamp(17px, 2.3vw, 27px);
+      letter-spacing: -0.036em;
+      color: #414f73;
+    }
+    button,
+    a {
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 60px;
+      color: inherit;
+      padding: 0 25px;
+      height: 50px;
+      font-weight: 600;
+    }
+    button {
+      border: none;
+      background: none;
+    }
+    a {
+      border: 1px solid #ffffffa9;
+    }
+    #copy {
+      background: #5545e6;
+      color: white;
+      gap: 10px;
+      box-shadow:
+        inset 0 0 6px #fffc,
+        0 5px 12px #4731be45;
+    }
+    [role="radiogroup"] {
+      display: inline-flex;
+      padding: 5px;
+      margin: 0 auto 35px;
+      max-width: 100%;
+      background: #ffffff61;
+    }
+    [role="radio"] {
+      gap: 8px;
+      padding: 0 21px;
+      font-size: 15px;
+      height: 41px;
+      color: #343961;
+    }
+    [role="radio"][aria-checked="true"]:not(:has([data-glass-highlight])) {
+      background: white;
+    }
+    i {
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(150deg, #fff, var(--tone) 70%);
+      box-shadow: inset 0 0 1px #2e36576b;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    code {
+      display: block;
+      max-width: 85vw;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    [hidden] {
+      display: none;
+    }
+    @media (max-width: 530px) {
+      [role="radio"] {
+        padding: 0 10px;
+        font-size: 13px;
+        gap: 4px;
+      }
+      a,
+      button {
+        padding: 0 17px;
+        font-size: 14px;
+      }
+    }
+  </style>
+  <script defer src="../skills/glassify/assets/browser/glassify.js"></script>
+  <img id="scene" src="prism.svg" alt="" />
+  <main>
+    <div role="radiogroup" aria-label="Color theme" data-glassify="lens">
+      <button role="radio" aria-checked="true" data-hue="0">
+        <i style="--tone: #866bff"></i>Iris
+      </button>
+      <button role="radio" aria-checked="false" tabindex="-1" data-hue="-77">
+        <i style="--tone: #15bfad"></i>Lagoon
+      </button>
+      <button role="radio" aria-checked="false" tabindex="-1" data-hue="109">
+        <i style="--tone: #ff9552"></i>Peach
+      </button>
+    </div>
+    <h1>Glassify</h1>
+    <p>Liquid glass for HTML &amp; React</p>
+    <div class="actions">
+      <a
+        data-glassify="button"
+        href="https://ai-creative-atlas.yym290552.workers.dev/"
+        >Live gallery ↗</a
+      >
+      <button data-glassify="tinted" id="copy">
+        <svg
+          aria-hidden="true"
+          width="17"
+          height="17"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <rect x="5" y="5" width="10" height="10" rx="2" />
+          <path d="M3 12H2V2H12V3" /></svg
+        ><span aria-live="polite">Copy install</span>
+      </button>
+    </div>
+    <code hidden>npx skills add YuanyuanMa03/glassify --skill glassify</code>
+  </main>
+  <script>
+    const scene = document.querySelector("#scene");
+    const radios = [...document.querySelectorAll("[role=radio]")];
+    radios.forEach((btn, index) => {
+      btn.onclick = () => {
+        for (const b of radios) {
+          b.setAttribute("aria-checked", String(b === btn));
+          b.tabIndex = b === btn ? 0 : -1;
+        }
+        scene.style.filter = "hue-rotate(" + btn.dataset.hue + "deg)";
+        document
+          .querySelectorAll("[data-glass-host]")
+          .forEach((el) => el.dispatchEvent(new Event("glass-measure")));
+      };
+      btn.onkeydown = (e) => {
+        if (
+          !["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)
+        )
+          return;
+        e.preventDefault();
+        const offset = ["ArrowRight", "ArrowDown"].includes(e.key) ? 1 : -1;
+        const next = radios[(index + offset + radios.length) % radios.length];
+        next.focus();
+        next.click();
+      };
+    });
+    const code = document.querySelector("code");
+    const text = document.querySelector("#copy span");
+    document.querySelector("#copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        text.textContent = "Copied!";
+        setTimeout(() => (text.textContent = "Copy install"), 1500);
+      } catch {
+        code.hidden = false;
+      }
+    };
+  </script>
+</html>
